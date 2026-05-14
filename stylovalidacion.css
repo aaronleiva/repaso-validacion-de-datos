@@ -1,0 +1,69 @@
+.cards{
+    display:grid; /*Formato grid (celdas)*/
+    grid-template-columns:repeat(1,1fr); /*Formato de columna, 1,1,fr significa 1 fracción de la grilla que sería 1 fracción del espacio disponible*/
+    gap:20px; /*Indicación de espacio entre celdas*/
+}
+/*Configuración de las tarjetas*/
+.card{
+    display:flex; /*Visualización en columna*/
+    flex-direction:column; /*Organización vertical en columnas*/
+    background:var(--card-bg); /*Color de fondo de la tarjeta*/
+    border-radius:12px; /*Bordes redondeados*/
+    overflow:hidden; /*Oculta el contenido que excede los límites de la tarjeta*/
+    box-shadow:0 6px 18px rgba(14,23,41,0.06); /*Sombra de la tarjeta*/
+    transition:transform .22s ease, box-shadow .22s ease; /*Transición suave para transformaciones y cambios de sombra al interactuar con la tarjeta*/
+}
+
+
+.card:hover .card-media img{ transform:scale(1.06) } 
+/*Contenido de la card*/
+.card-body{
+    padding:16px; /*Espaciado interno de la tarjeta*/
+    display:flex; /*Contenido flexible*/
+    flex-direction:column; /*Vertical en columnas*/
+    gap:12px; /*Espaciado entre elementos internos*/
+}
+.card-title{
+    margin:0; /*Margen del título nulo*/
+    font-size:1.05rem; /*Tamaño de la fuente utilizando configuración de tamaño*/
+}
+.card-text{
+    margin:0;/*Margen nulo*/
+    color:var(--muted); /*Color de la letra en base a variable Muted*/
+    font-size:0.95rem; /*Tamaño de la fuente utilizando configuración de tamaño*/
+    line-height:1.45; /*Altura de línea para mejorar la legibilidad del texto*/
+}
+.card-tags{display:flex; gap:8px; flex-wrap:wrap} 
+/*Contenedor de etiquetas, con visualización flexible, espacio entre etiquetas de 8px y permite que las etiquetas se envuelvan a la siguiente línea si no caben en una sola línea*/
+.tag{ /*Estilo de etiquetas*/
+    background:#eef2ff; /*Color de fondo de las etiquetas*/
+    color:var(--accent-600); /*Color de la letra en base a variable*/
+    padding:4px 8px; /*Espaciado interno de las etiquetas*/
+    font-size:0.8rem; /*Tamaño de la fuente*/
+    border-radius:999px; /*Bordes redondeados para las etiquetas*/
+}
+.card-btn{ /*Estilo del botón*/
+    margin-top:auto; /*Ajuste vertical en base a la disposición flexible*/
+    align-self:flex-start; /*Alineación del contenido - horizontal en este caso*/
+    text-decoration:none; /*Elimina decoración de texto*/
+    background:var(--accent); /*Color de fondo del botón en base a variable*/
+    color:rgb(54, 1, 245); /*Color de la letra*/
+    padding:8px 12px; /*Espaciado interno del botón*/
+    border-radius:8px; /*Formato redondeado*/
+    font-weight:600; /*Tamaño de la fuente*/
+    transition:background .18s ease, transform .12s ease; /*Transición suave para transformaciones y cambios de fondo*/
+}
+.card-btn:hover{ background:var(--accent-600); transform:translateY(-2px) } 
+/*Efecto al colocar el cursor sobre el botón*/
+
+/* Responsive layout Funciones animadas para la multimedia */
+@media(min-width:640px){ /*Tamaño minimo de 640 píxeles*/
+    .cards{ grid-template-columns:repeat(2,1fr); } /*Formato de columna, 2,1,fr significa 2 fracciones de la grilla que sería 2 fracciones del espacio disponible*/
+}
+@media(min-width:980px){
+    .cards{ grid-template-columns:repeat(4,1fr); }
+    .card{min-height:320px} /*Altura mínima de la tarjeta*/
+}
+
+/* small accessibility helpers - Generar animación de línea subrayando el objeto*/
+a.card-btn:focus{outline:3px solid rgba(37,99,235,0.18); outline-offset:3px}
